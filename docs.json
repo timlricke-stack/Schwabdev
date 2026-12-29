@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "Schwab Trade",
+  "colors": {
+    "primary": "#16A34A"
+  },
+  "navigation": ~\repos\Schwabdev{
+    "groups": [
+      {
+        "group": "Guide",
+        "pages": ["index"]
+      }
+    ]
+  }
+}
