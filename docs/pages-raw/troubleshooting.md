@@ -1,3 +1,7 @@
+---
+title: Troubleshooting
+---
+
 ## Common Issues
 
 For issues not shown here, please ask in the <a target="_blank" href="https://discord.gg/m7SSjr9rs9">Discord server</a>.

@@ -1,3 +1,7 @@
+---
+title: Trader Context Changelog
+---
+
 ## Version TBD
 * Add support for preloading candles
 * Improve UI

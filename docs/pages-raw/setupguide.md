@@ -1,3 +1,7 @@
+---
+title: Setup Guide
+---
+
 # Setup Guide
 
 Watch the <a target="_blank" href="https://youtu.be/69cniU1CTf8">Youtube</a> tutorial.

@@ -1,3 +1,7 @@
+---
+title: Client API access
+---
+
 # Client API access
 
 Examples can be found in <a target="_blank" href="https://github.com/tylerebowers/Schwabdev/blob/main/docs/examples/">`docs/examples/`</a>.
@@ -19,12 +23,15 @@ After making a client object i.e. `client = schwabdev.Client(...)` we are free t
 
 ### `client.linked_accounts()`
 Returns a `requests.Response` whose JSON body is a list of dicts containing account numbers and hashes. The hash (`hashValue`) is used in other API calls to specify which account to operate on.
-<details open><summary><u>Example</u></summary>
+
+<details open>
+<summary><u>Example</u></summary>
 
 ```python
 > client.linked_accounts().json()
 [{'accountNumber': 'XXXXXXXX', 'hashValue': 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'}]
 ```
+
 </details>
 
 ---
@@ -35,7 +42,8 @@ Returns a `requests.Response` whose JSON body is a list of dicts containing deta
 - `fields (str | None)`: Optional. Additional fields to include.  
   - `"positions"` – include current positions for each account.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.account_details_all().json()
@@ -141,6 +149,7 @@ If the parameter `fields="positions"` is set then each account will have a `posi
   'currentDayCost': 0.0}, ...]
 (Truncated)
 ```
+
 </details>
 
 ---
@@ -151,7 +160,8 @@ Returns a `requests.Response` whose JSON body is a dicts containing details for 
 - `fields (str | None)`: Optional. Additional fields to include.  
   - `"positions"` – include current positions for each account.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.account_details(XXXX...XXX).json()
@@ -257,6 +267,7 @@ If the parameter `fields="positions"` is set then each account will have a `posi
   'previousSessionLongQuantity': 0.0,
   'currentDayCost': 0.0}, ...]
 ```
+
 </details>
 
 ---
@@ -270,7 +281,8 @@ Returns a `requests.Response` whose JSON body is a list of order dicts for the g
 * `status (str | None)`: Optional status filter. One of:
   `"AWAITING_PARENT_ORDER"`, `"AWAITING_CONDITION"`, `"AWAITING_STOP_CONDITION"`, `"AWAITING_MANUAL_REVIEW"`, `"ACCEPTED"`, `"AWAITING_UR_OUT"`, `"PENDING_ACTIVATION"`, `"QUEUED"`, `"WORKING"`, `"REJECTED"`, `"PENDING_CANCEL"`, `"CANCELED"`, `"PENDING_REPLACE"`, `"REPLACED"`, `"FILLED"`, `"EXPIRED"`, `"NEW"`, `"AWAITING_RELEASE_TIME"`, `"PENDING_ACKNOWLEDGEMENT"`, `"PENDING_RECALL"`, `"UNKNOWN"`.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 (Truncated)
 ```python
@@ -303,6 +315,7 @@ Returns a `requests.Response` whose JSON body is a list of order dicts for the g
   'accountNumber': XXXXXXXX},
 ... ]
 ```
+
 </details>
 
 ---
@@ -312,7 +325,8 @@ Places an order for the account specified by account_hash. Returns Order ID in t
 * `account_hash (str)`: Account hash to place the order on.
 * `order (dict)`: Order payload. See `orders.md` and the Schwab documentation for examples.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 order = {"orderType": "LIMIT",
@@ -342,7 +356,9 @@ Returns a `requests.Response` whose JSON body is a dict containing details for a
 
 * `account_hash (str)`: Account hash that the order was placed on.
 * `order_id (int)`: Order ID to get details for.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.order_details(account_hash, order_id)
@@ -402,6 +418,7 @@ Returns a `requests.Response` whose JSON body is a dict containing details for a
     ]
 }
 ```
+
 </details>
 
 ---
@@ -411,12 +428,14 @@ Cancels a specific order and returns a `requests.Response`. The response is typi
 * `account_hash (str)`: Account hash that the order was placed on.
 * `order_id (int)`: Order ID to cancel.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.cancel_order(account_hash, order_id)
 <requests.Response [200]>
 ```
+
 </details>
 
 ---
@@ -426,12 +445,15 @@ Replaces an existing order with a new order definition. Returns a `requests.Resp
 * `account_hash (str)`: Account hash that the original order was placed on.
 * `order_id (int)`: Order ID to replace.
 * `order (dict)`: New order payload to replace the existing order with.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.replace_order(account_hash, order_id, new_order)
 <requests.Response [200]>
 ```
+
 </details>
 
 ---
@@ -444,7 +466,8 @@ Returns a `requests.Response` whose JSON body is a list of order dicts for **all
 * `status (str | None)`: Optional status filter. One of:
   `"AWAITING_PARENT_ORDER"`, `"AWAITING_CONDITION"`, `"AWAITING_STOP_CONDITION"`, `"AWAITING_MANUAL_REVIEW"`, `"ACCEPTED"`, `"AWAITING_UR_OUT"`, `"PENDING_ACTIVATION"`, `"QUEUED"`, `"WORKING"`, `"REJECTED"`, `"PENDING_CANCEL"`, `"CANCELED"`, `"PENDING_REPLACE"`, `"REPLACED"`, `"FILLED"`, `"EXPIRED"`, `"NEW"`, `"AWAITING_RELEASE_TIME"`, `"PENDING_ACKNOWLEDGEMENT"`, `"PENDING_RECALL"`, `"UNKNOWN"`.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 (Truncated)
 ```python
@@ -477,6 +500,7 @@ Returns a `requests.Response` whose JSON body is a list of order dicts for **all
   'accountNumber': XXXXXXXX},
 ... ]
 ```
+
 </details>
 
 ---
@@ -486,7 +510,8 @@ Returns a `requests.Response` representing a preview of the order (fees, validat
 * `account_hash (str)`: Account hash to preview the order on.
 * `order (dict)`: Order payload to preview. See `orders.md` and the Schwab documentation for examples.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.preview_order(account_hash, orderObject)
@@ -601,6 +626,7 @@ Returns a `requests.Response` representing a preview of the order (fees, validat
     }
 }
 ```
+
 </details>
 
 ---
@@ -614,7 +640,8 @@ Returns a `requests.Response` whose JSON body is a list of transaction dicts for
   `"TRADE"`, `"RECEIVE_AND_DELIVER"`, `"DIVIDEND_OR_INTEREST"`, `"ACH_RECEIPT"`, `"ACH_DISBURSEMENT"`, `"CASH_RECEIPT"`, `"CASH_DISBURSEMENT"`, `"ELECTRONIC_FUND"`, `"WIRE_OUT"`, `"WIRE_IN"`, `"JOURNAL"`, `"MEMORANDUM"`, `"MARGIN_CALL"`, `"MONEY_MARKET"`, `"SMA_ADJUSTMENT"`.
 * `symbol (str | None)`: Optional symbol to filter by. Special symbols (like `"/"` or `"$"`) must be URL-encoded.
 
-<details><summary><u>Return Example</u></summary>
+<details>
+<summary><u>Return Example</u></summary>
 
 ```python
 [{'activityId': XXXXXXXXXXX,
@@ -672,6 +699,7 @@ Returns a `requests.Response` whose JSON body is a list of transaction dicts for
                      'price': 0.0,
                      'positionEffect': 'CLOSING'}]}, ... ]
 ```
+
 </details>
 
 
@@ -682,14 +710,19 @@ Returns a `requests.Response` whose JSON body contains details for a specific tr
 * `account_hash (str)`: Account hash to get the transaction from.
 * `transaction_id (str)`: Transaction ID to get details of.
 
-<details><summary><u>Return Example</u></summary>
+<details>
+<summary><u>Return Example</u></summary>
+
 No example available.
+
 </details>
 
 ---
 ### `client.preferences()`
 Returns a `requests.Response` whose JSON body contains user preferences for accounts, including streaming configuration.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.preferences().json()
@@ -719,7 +752,8 @@ Returns a `requests.Response` whose JSON body is a dict of quote data keyed by s
 * `fields (str | None)`: Fields to request. One of `"all"` (default), `"quote"`, `"fundamental"`.
 * `indicative (bool)`: If `True`, return indicative quotes instead of tradable quotes (default `False`).
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.quotes(symbols=["AAPL", "AMD"]).json()
@@ -875,7 +909,8 @@ Returns a `requests.Response` whose JSON body is a dict containing quote data fo
 * `symbol_id (str)`: Symbol to quote, e.g. `"AAPL"` (for futures, use `client.quotes(...)`).
 * `fields (str | None)`: Fields to request. One of `"all"` (default), `"quote"`, `"fundamental"`.
 
-<details><summary><u>Example</u></summary>
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.quote("INTC").json()
@@ -978,7 +1013,9 @@ Returns a `requests.Response` whose JSON body contains option chain data for the
 * `expMonth (str | None)`: Expiration month. One of `JAN`, `FEB`, ..., `DEC`.
 * `optionType (str | None)`: Option type.
 * `entitlement (str | None)`: Entitlement: `"PN"`, `"NP"`, `"PP"` (`PP`=PayingPro, `NP`=NonPro, `PN`=NonPayingPro).
-<details><summary><u>Return Example</u></summary>
+
+<details>
+<summary><u>Return Example</u></summary>
 
 (Truncated)
 ```python
@@ -1252,6 +1289,7 @@ Returns a `requests.Response` whose JSON body contains option chain data for the
    }
 }
 ```
+
 </details>
 
 ---
@@ -1259,7 +1297,9 @@ Returns a `requests.Response` whose JSON body contains option chain data for the
 Returns a `requests.Response` whose JSON body is a list of option expiration entries for the given symbol.
 
 * `symbol (str)`: Symbol to get expiration chain for, e.g. `"AAPL"`.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 (Truncated)
 ```python
@@ -1386,7 +1426,8 @@ Returns a `requests.Response` whose JSON body contains historical price data for
 * `needExtendedHoursData (bool | None)`: Include extended hours candles if `True`.
 * `needPreviousClose (bool | None)`: Include previous close if `True`.
 
-<details><summary><u>Return Example</u></summary>
+<details>
+<summary><u>Return Example</u></summary>
 
 ```python
 {
@@ -1502,7 +1543,9 @@ Returns a `requests.Response` whose JSON body is a list of movers for an index o
 * `symbol (str)`: Index or screener symbol. Options include: `"$DJI"`, `"$COMPX"`, `"$SPX"`, `"NYSE"`, `"NASDAQ"`, `"OTCBB"`, `"INDEX_ALL"`, `"EQUITY_ALL"`, `"OPTION_ALL"`, `"OPTION_PUT"`, `"OPTION_CALL"`.
 * `sort (str | None)`: Sort key. One of `"VOLUME"`, `"TRADES"`, `"PERCENT_CHANGE_UP"`, `"PERCENT_CHANGE_DOWN"`.
 * `frequency (int | None)`: Frequency bucket. One of `0` (default), `1`, `5`, `10`, `30`, `60`.
-<details><summary><u>Return Example</u></summary>
+
+<details>
+<summary><u>Return Example</u></summary>
 
 ```python
 {
@@ -1629,7 +1672,9 @@ Returns a `requests.Response` whose JSON body contains market hours for one or m
 
 * `symbols (list | str)`: Product(s) to get market hours for. Options include `"equity"`, `"option"`, `"bond"`, `"future"`, `"forex"`.
 * `date (datetime | str | None)`: Date to query. Use a `datetime` or a string `yyyy-MM-dd`. Defaults to today.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.market_hours(["equity", "option"]).json()
@@ -1706,7 +1751,9 @@ Returns a `requests.Response` whose JSON body contains market hours for a single
 
 * `market_id (str)`: Market ID to get hours for. Options include `"equity"`, `"option"`, `"bond"`, `"future"`, `"forex"`.
 * `date (datetime | str | None)`: Date to query. Use a `datetime` or a string `yyyy-MM-dd`. Defaults to today.
-<details><summary><u>Example</u></summary>
+
+<details>
+<summary><u>Example</u></summary>
 
 ```python
 > client.market_hour("equity").json()
@@ -1751,7 +1798,9 @@ Returns a `requests.Response` whose JSON body is a dict of instruments matching 
 
 * `symbol (str)`: Symbol or search string, e.g. `"AAPL"`.
 * `projection (str)`: Projection mode. One of `"symbol-search"`, `"symbol-regex"`, `"desc-search"`, `"desc-regex"`, `"search"`, `"fundamental"`.
-<details><summary><u>Return Example</u></summary>
+
+<details>
+<summary><u>Return Example</u></summary>
 
 ```python
 {
@@ -1832,7 +1881,9 @@ Returns a `requests.Response` whose JSON body is a dict of instruments matching 
 Returns a `requests.Response` whose JSON body is a list of instruments that match the given CUSIP.
 
 * `cusip_id (str)`: CUSIP to look up, e.g. `"037833100"`.
-<details><summary><u>Return Example</u></summary>
+
+<details>
+<summary><u>Return Example</u></summary>
 
 ```python
 {
@@ -1847,5 +1898,6 @@ Returns a `requests.Response` whose JSON body is a list of instruments that matc
    ]
 }
 ```
+
 </details>
 

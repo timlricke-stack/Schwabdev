@@ -1,3 +1,7 @@
+---
+title: Trader Context
+---
+
 ### Schwabdev Trader Context ([repo](https://github.com/tylerebowers/Schwabdev-Context))
 
 Trader Context is a unified wrapper for backtesting and live trading. Write one strategy function. Backtest it on cached minute candles, paper-trade it on live data, or

@@ -1,3 +1,7 @@
+---
+title: Placing Orders
+---
+
 # Placing Orders
 
 After making a client object (e.g. `client = schwabdev.Client(...)`) you can place orders using methods outlined below.

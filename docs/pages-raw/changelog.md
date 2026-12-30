@@ -1,3 +1,7 @@
+---
+title: Changelog
+---
+
 ## Version 4.0.0
 * Added Schwabdev Trader Context as an optional submodule
 * Added the ability to save App keys globally by using `save_env_global`

@@ -12,7 +12,8 @@ def convert_markdown_to_html(md_text: str, title: str) -> str:
         extensions=[
             "fenced_code",    
             "codehilite",     
-            "tables"
+            "tables",
+            "meta",  # strips the title frontmatter used by Docs7
         ],
         extension_configs={
             "codehilite": {

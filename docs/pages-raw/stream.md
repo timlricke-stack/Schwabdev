@@ -1,3 +1,7 @@
+---
+title: Using the Streamer
+---
+
 # Using the Streamer
 
 Examples can be found in <a target="_blank" href="https://github.com/tylerebowers/Schwabdev/blob/main/docs/examples/">`docs/examples/`</a>.
@@ -147,7 +151,8 @@ Listed below are the shortcut functions for all streamable assets.
 
 * Key examples: `"AMD"`, `"INTC"`, `"$SPX"`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.level_one_equities("AMD,INTC", "0,1,2,3,4,5,6,7,8"))
@@ -193,62 +198,68 @@ Listed below are the shortcut functions for all streamable assets.
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Bid Price"<br>
-2: "Ask Price"<br>
-3: "Last Price"<br>
-4: "Bid Size"<br>
-5: "Ask Size"<br>
-6: "Ask ID"<br>
-7: "Bid ID"<br>
-8: "Total Volume"<br>
-9: "Last Size"<br>
-10: "High Price"<br>
-11: "Low Price"<br>
-12: "Close Price"<br>
-13: "Exchange ID"<br>
-14: "Marginable"<br>
-15: "Description"<br>
-16: "Last ID"<br>
-17: "Open Price"<br>
-18: "Net Change"<br>
-19: "52 Week High"<br>
-20: "52 Week Low"<br>
-21: "PE Ratio"<br>
-22: "Annual Dividend Amount"<br>
-23: "Dividend Yield"<br>
-24: "NAV"<br>
-25: "Exchange Name"<br>
-26: "Dividend Date"<br>
-27: "Regular Market Quote"<br>
-28: "Regular Market Trade"<br>
-29: "Regular Market Last Price"<br>
-30: "Regular Market Last Size"<br>
-31: "Regular Market Net Change"<br>
-32: "Security Status"<br>
-33: "Mark Price"<br>
-34: "Quote Time in Long"<br>
-35: "Trade Time in Long"<br>
-36: "Regular Market Trade Time in Long"<br>
-37: "Bid Time"<br>
-38: "Ask Time"<br>
-39: "Ask MIC ID"<br>
-40: "Bid MIC ID"<br>
-41: "Last MIC ID"<br>
-42: "Net Percent Change"<br>
-43: "Regular Market Percent Change"<br>
-44: "Mark Price Net Change"<br>
-45: "Mark Price Percent Change"<br>
-46: "Hard to Borrow Quantity"<br>
-47: "Hard To Borrow Rate"<br>
-48: "Hard to Borrow"<br>
-49: "shortable"<br>
-50: "Post-Market Net Change"<br>
-51: "Post-Market Percent Change"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Bid Price"<br />
+2: "Ask Price"<br />
+3: "Last Price"<br />
+4: "Bid Size"<br />
+5: "Ask Size"<br />
+6: "Ask ID"<br />
+7: "Bid ID"<br />
+8: "Total Volume"<br />
+9: "Last Size"<br />
+10: "High Price"<br />
+11: "Low Price"<br />
+12: "Close Price"<br />
+13: "Exchange ID"<br />
+14: "Marginable"<br />
+15: "Description"<br />
+16: "Last ID"<br />
+17: "Open Price"<br />
+18: "Net Change"<br />
+19: "52 Week High"<br />
+20: "52 Week Low"<br />
+21: "PE Ratio"<br />
+22: "Annual Dividend Amount"<br />
+23: "Dividend Yield"<br />
+24: "NAV"<br />
+25: "Exchange Name"<br />
+26: "Dividend Date"<br />
+27: "Regular Market Quote"<br />
+28: "Regular Market Trade"<br />
+29: "Regular Market Last Price"<br />
+30: "Regular Market Last Size"<br />
+31: "Regular Market Net Change"<br />
+32: "Security Status"<br />
+33: "Mark Price"<br />
+34: "Quote Time in Long"<br />
+35: "Trade Time in Long"<br />
+36: "Regular Market Trade Time in Long"<br />
+37: "Bid Time"<br />
+38: "Ask Time"<br />
+39: "Ask MIC ID"<br />
+40: "Bid MIC ID"<br />
+41: "Last MIC ID"<br />
+42: "Net Percent Change"<br />
+43: "Regular Market Percent Change"<br />
+44: "Mark Price Net Change"<br />
+45: "Mark Price Percent Change"<br />
+46: "Hard to Borrow Quantity"<br />
+47: "Hard To Borrow Rate"<br />
+48: "Hard to Borrow"<br />
+49: "shortable"<br />
+50: "Post-Market Net Change"<br />
+51: "Post-Market Percent Change"<br />
+
 </details>
+
 ---
 
 ### Level one options
@@ -260,7 +271,8 @@ Key examples: `"AAPL  240517P00190000"`, `"AAPL  251219C00200000"`
 `Underlying Symbol (6 chars including spaces)` + `Expiration (6 chars)` + `Call/Put (1 char)` + `Strike Price (5+3 = 8 chars)`
 Expiration is in `YYMMDD` format.
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.level_one_options("SPXW  251208C06880000", "0,1,2,3,4,5,6,7,8"))
@@ -289,66 +301,72 @@ Expiration is in `YYMMDD` format.
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Description"<br>
-2: "Bid Price"<br>
-3: "Ask Price"<br>
-4: "Last Price"<br>
-5: "High Price"<br>
-6: "Low Price"<br>
-7: "Close Price"<br>
-8: "Total Volume"<br>
-9: "Open Interest"<br>
-10: "Volatility"<br>
-11: "Money Intrinsic Value"<br>
-12: "Expiration Year"<br>
-13: "Multiplier"<br>
-14: "Digits"<br>
-15: "Open Price"<br>
-16: "Bid Size"<br>
-17: "Ask Size"<br>
-18: "Last Size"<br>
-19: "Net Change"<br>
-20: "Strike Price"<br>
-21: "Contract Type"<br>
-22: "Underlying"<br>
-23: "Expiration Month"<br>
-24: "Deliverables"<br>
-25: "Time Value"<br>
-26: "Expiration Day"<br>
-27: "Days to Expiration"<br>
-28: "Delta"<br>
-29: "Gamma"<br>
-30: "Theta"<br>
-31: "Vega"<br>
-32: "Rho"<br>
-33: "Security Status"<br>
-34: "Theoretical Option Value"<br>
-35: "Underlying Price"<br>
-36: "UV Expiration Type"<br>
-37: "Mark Price"<br>
-38: "Quote Time in Long"<br>
-39: "Trade Time in Long"<br>
-40: "Exchange"<br>
-41: "Exchange Name"<br>
-42: "Last Trading Day"<br>
-43: "Settlement Type"<br>
-44: "Net Percent Change"<br>
-45: "Mark Price Net Change"<br>
-46: "Mark Price Percent Change"<br>
-47: "Implied Yield"<br>
-48: "isPennyPilot"<br>
-49: "Option Root"<br>
-50: "52 Week High"<br>
-51: "52 Week Low"<br>
-52: "Indicative Ask Price"<br>
-53: "Indicative Bid Price"<br>
-54: "Indicative Quote Time"<br>
-55: "Exercise Type"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Description"<br />
+2: "Bid Price"<br />
+3: "Ask Price"<br />
+4: "Last Price"<br />
+5: "High Price"<br />
+6: "Low Price"<br />
+7: "Close Price"<br />
+8: "Total Volume"<br />
+9: "Open Interest"<br />
+10: "Volatility"<br />
+11: "Money Intrinsic Value"<br />
+12: "Expiration Year"<br />
+13: "Multiplier"<br />
+14: "Digits"<br />
+15: "Open Price"<br />
+16: "Bid Size"<br />
+17: "Ask Size"<br />
+18: "Last Size"<br />
+19: "Net Change"<br />
+20: "Strike Price"<br />
+21: "Contract Type"<br />
+22: "Underlying"<br />
+23: "Expiration Month"<br />
+24: "Deliverables"<br />
+25: "Time Value"<br />
+26: "Expiration Day"<br />
+27: "Days to Expiration"<br />
+28: "Delta"<br />
+29: "Gamma"<br />
+30: "Theta"<br />
+31: "Vega"<br />
+32: "Rho"<br />
+33: "Security Status"<br />
+34: "Theoretical Option Value"<br />
+35: "Underlying Price"<br />
+36: "UV Expiration Type"<br />
+37: "Mark Price"<br />
+38: "Quote Time in Long"<br />
+39: "Trade Time in Long"<br />
+40: "Exchange"<br />
+41: "Exchange Name"<br />
+42: "Last Trading Day"<br />
+43: "Settlement Type"<br />
+44: "Net Percent Change"<br />
+45: "Mark Price Net Change"<br />
+46: "Mark Price Percent Change"<br />
+47: "Implied Yield"<br />
+48: "isPennyPilot"<br />
+49: "Option Root"<br />
+50: "52 Week High"<br />
+51: "52 Week Low"<br />
+52: "Indicative Ask Price"<br />
+53: "Indicative Bid Price"<br />
+54: "Indicative Quote Time"<br />
+55: "Exercise Type"<br />
+
 </details>
+
 ---
 
 ### Level one futures
@@ -362,7 +380,8 @@ Month code is 1 character:
 `F: Jan, G: Feb, H: Mar, J: Apr, K: May, M: Jun, N: Jul, Q: Aug, U: Sep, V: Oct, X: Nov, Z: Dec`
 Year code is 2 characters (i.e. 2024 → `24`).
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.level_one_futures("/ES", "0,1,2,3,4,5,6"))
@@ -389,51 +408,57 @@ Year code is 2 characters (i.e. 2024 → `24`).
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Bid Price"<br>
-2: "Ask Price"<br>
-3: "Last Price"<br>
-4: "Bid Size"<br>
-5: "Ask Size"<br>
-6: "Bid ID"<br>
-7: "Ask ID"<br>
-8: "Total Volume"<br>
-9: "Last Size"<br>
-10: "Quote Time "<br>
-11: "Trade Time "<br>
-12: "High Price"<br>
-13: "Low Price"<br>
-14: "Close Price"<br>
-15: "Exchange ID"<br>
-16: "Description"<br>
-17: "Last ID"<br>
-18: "Open Price"<br>
-19: "Net Change"<br>
-20: "Future Percent Change"<br>
-21: "Exchange Name"<br>
-22: "Security Status"<br>
-23: "Open Interest"<br>
-24: "Mark"<br>
-25: "Tick"<br>
-26: "Tick Amount"<br>
-27: "Product"<br>
-28: "Future Price Format"<br>
-29: "Future Trading Hours"<br>
-30: "Future Is Tradable"<br>
-31: "Future Multiplier"<br>
-32: "Future Is Active"<br>
-33: "Future Settlement Price"<br>
-34: "Future Active Symbol"<br>
-35: "Future Expiration Date"<br>
-36: "Expiration Style"<br>
-37: "Ask Time"<br>
-38: "Bid Time"<br>
-39: "Quoted In Session"<br>
-40: "Settlement Date"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Bid Price"<br />
+2: "Ask Price"<br />
+3: "Last Price"<br />
+4: "Bid Size"<br />
+5: "Ask Size"<br />
+6: "Bid ID"<br />
+7: "Ask ID"<br />
+8: "Total Volume"<br />
+9: "Last Size"<br />
+10: "Quote Time "<br />
+11: "Trade Time "<br />
+12: "High Price"<br />
+13: "Low Price"<br />
+14: "Close Price"<br />
+15: "Exchange ID"<br />
+16: "Description"<br />
+17: "Last ID"<br />
+18: "Open Price"<br />
+19: "Net Change"<br />
+20: "Future Percent Change"<br />
+21: "Exchange Name"<br />
+22: "Security Status"<br />
+23: "Open Interest"<br />
+24: "Mark"<br />
+25: "Tick"<br />
+26: "Tick Amount"<br />
+27: "Product"<br />
+28: "Future Price Format"<br />
+29: "Future Trading Hours"<br />
+30: "Future Is Tradable"<br />
+31: "Future Multiplier"<br />
+32: "Future Is Active"<br />
+33: "Future Settlement Price"<br />
+34: "Future Active Symbol"<br />
+35: "Future Expiration Date"<br />
+36: "Expiration Style"<br />
+37: "Ask Time"<br />
+38: "Bid Time"<br />
+39: "Quoted In Session"<br />
+40: "Settlement Date"<br />
+
 </details>
+
 ---
 
 ### Level one futures options
@@ -446,7 +471,8 @@ Key examples: `"./OZCZ23C565"`
 Month code is 1 character (same mapping as futures).
 Year code is 2 characters (i.e. 2024 → `24`).
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.level_one_futures_options("./OGG26C4240", "0,1,2,3,4,5"))
@@ -472,42 +498,48 @@ Year code is 2 characters (i.e. 2024 → `24`).
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Bid Price"<br>
-2: "Ask Price"<br>
-3: "Last Price"<br>
-4: "Bid Size"<br>
-5: "Ask Size"<br>
-6: "Bid ID"<br>
-7: "Ask ID"<br>
-8: "Total Volume"<br>
-9: "Last Size"<br>
-10: "Quote Time"<br>
-11: "Trade Time"<br>
-12: "High Price"<br>
-13: "Low Price"<br>
-14: "Close Price"<br>
-15: "Last ID"<br>
-16: "Description"<br>
-17: "Open Price"<br>
-18: "Open Interest"<br>
-19: "Mark"<br>
-20: "Tick"<br>
-21: "Tick Amount"<br>
-22: "Future Multiplier"<br>
-23: "Future Settlement Price"<br>
-24: "Underlying Symbol"<br>
-25: "Strike Price"<br>
-26: "Future Expiration Date"<br>
-27: "Expiration Style"<br>
-28: "Contract Type"<br>
-29: "Security Status"<br>
-30: "Exchange"<br>
-31: "Exchange Name"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Bid Price"<br />
+2: "Ask Price"<br />
+3: "Last Price"<br />
+4: "Bid Size"<br />
+5: "Ask Size"<br />
+6: "Bid ID"<br />
+7: "Ask ID"<br />
+8: "Total Volume"<br />
+9: "Last Size"<br />
+10: "Quote Time"<br />
+11: "Trade Time"<br />
+12: "High Price"<br />
+13: "Low Price"<br />
+14: "Close Price"<br />
+15: "Last ID"<br />
+16: "Description"<br />
+17: "Open Price"<br />
+18: "Open Interest"<br />
+19: "Mark"<br />
+20: "Tick"<br />
+21: "Tick Amount"<br />
+22: "Future Multiplier"<br />
+23: "Future Settlement Price"<br />
+24: "Underlying Symbol"<br />
+25: "Strike Price"<br />
+26: "Future Expiration Date"<br />
+27: "Expiration Style"<br />
+28: "Contract Type"<br />
+29: "Security Status"<br />
+30: "Exchange"<br />
+31: "Exchange Name"<br />
+
 </details>
+
 ---
 
 ### Level one forex
@@ -515,7 +547,8 @@ Schwabdev has a translation map for fields, see above.<br>
 `streamer.send(streamer.level_one_forex(keys, fields))`
 Key examples: `"EUR/USD"`, `"GBP/USD"`, `"EUR/JPY"`, `"EUR/GBP"`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.level_one_forex("EUR/USD", "0,1,2,3,4,5,6,7,8"))
@@ -544,40 +577,46 @@ Key examples: `"EUR/USD"`, `"GBP/USD"`, `"EUR/JPY"`, `"EUR/GBP"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Bid Price"<br>
-2: "Ask Price"<br>
-3: "Last Price"<br>
-4: "Bid Size"<br>
-5: "Ask Size"<br>
-6: "Total Volume"<br>
-7: "Last Size"<br>
-8: "Quote Time"<br>
-9: "Trade Time"<br>
-10: "High Price"<br>
-11: "Low Price"<br>
-12: "Close Price"<br>
-13: "Exchange"<br>
-14: "Description"<br>
-15: "Open Price"<br>
-16: "Net Change"<br>
-17: "Percent Change"<br>
-18: "Exchange Name"<br>
-19: "Digits"<br>
-20: "Security Status"<br>
-21: "Tick"<br>
-22: "Tick Amount"<br>
-23: "Product"<br>
-24: "Trading Hours"<br>
-25: "Is Tradable"<br>
-26: "Market Maker"<br>
-27: "52 Week High"<br>
-28: "52 Week Low"<br>
-29: "Mark"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Bid Price"<br />
+2: "Ask Price"<br />
+3: "Last Price"<br />
+4: "Bid Size"<br />
+5: "Ask Size"<br />
+6: "Total Volume"<br />
+7: "Last Size"<br />
+8: "Quote Time"<br />
+9: "Trade Time"<br />
+10: "High Price"<br />
+11: "Low Price"<br />
+12: "Close Price"<br />
+13: "Exchange"<br />
+14: "Description"<br />
+15: "Open Price"<br />
+16: "Net Change"<br />
+17: "Percent Change"<br />
+18: "Exchange Name"<br />
+19: "Digits"<br />
+20: "Security Status"<br />
+21: "Tick"<br />
+22: "Tick Amount"<br />
+23: "Product"<br />
+24: "Trading Hours"<br />
+25: "Is Tradable"<br />
+26: "Market Maker"<br />
+27: "52 Week High"<br />
+28: "52 Week Low"<br />
+29: "Mark"<br />
+
 </details>
+
 ---
 
 ### NYSE book orders
@@ -585,7 +624,8 @@ Schwabdev has a translation map for fields, see above.<br>
 `streamer.send(streamer.nyse_book(keys, fields))`
 Key examples: `"F"`, `"NIO"`, `"ACU"`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.nyse_book(["F"], "0,1,2,3,4,5,6,7,8"))
@@ -808,16 +848,22 @@ Key examples: `"F"`, `"NIO"`, `"ACU"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Market Snapshot Time"<br>
-2: "Bid Side Levels"<br>
-3: "Ask Side Levels"<br>
-Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br>
-Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Market Snapshot Time"<br />
+2: "Bid Side Levels"<br />
+3: "Ask Side Levels"<br />
+Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br />
+Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br />
+
 </details>
+
 ---
 
 ### NASDAQ book orders
@@ -825,7 +871,8 @@ Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br>
 `streamer.send(streamer.nasdaq_book(keys, fields))`
 Key examples: `"AMD"`, `"INTC"`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.nasdaq_book("AMD", "0,1,2,3,4,5,6,7,8"))
@@ -1174,16 +1221,22 @@ Key examples: `"AMD"`, `"INTC"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Market Snapshot Time"<br>
-2: "Bid Side Levels"<br>
-3: "Ask Side Levels"<br>
-Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br>
-Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Market Snapshot Time"<br />
+2: "Bid Side Levels"<br />
+3: "Ask Side Levels"<br />
+Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br />
+Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br />
+
 </details>
+
 ---
 
 ### Options book orders
@@ -1196,7 +1249,8 @@ Same as level one options:
 `Underlying Symbol (6 chars including spaces)` + `Expiration (6 chars)` + `Call/Put (1 char)` + `Strike Price (5+3 = 8 chars)`
 Expiration is in `YYMMDD` format.
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.options_book("GOOGL 251212C00315000", "0,1,2,3"))
@@ -1394,16 +1448,22 @@ Expiration is in `YYMMDD` format.
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "Symbol"<br>
-1: "Market Snapshot Time"<br>
-2: "Bid Side Levels"<br>
-3: "Ask Side Levels"<br>
-Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br>
-Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "Symbol"<br />
+1: "Market Snapshot Time"<br />
+2: "Bid Side Levels"<br />
+3: "Ask Side Levels"<br />
+Price Levels: "['Price', 'Aggregate Size', 'Market Maker CountArray of Market Makers']"<br />
+Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br />
+
 </details>
+
 ---
 
 ### Chart equity
@@ -1411,7 +1471,8 @@ Market Makers: "['Market Maker ID', 'Size', 'Quote Time']"<br>
 `streamer.send(streamer.chart_equity(keys, fields))`
 Key examples: `"AMD"`, `"INTC"`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.chart_equity("AMD", "0,1,2,3,4,5,6,7,8"))
@@ -1439,20 +1500,26 @@ Key examples: `"AMD"`, `"INTC"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-Note that Schwab's official docs are wrong, these are the correct fields: <br>
-0: "key"<br>
-1: "Sequence"<br>
-2: "Open Price"<br>
-3: "High Price"<br>
-4: "Low Price"<br>
-5: "Close Price"<br>
-6: "Volume"<br>
-7: "Chart Time"<br>
-8: "Chart Day"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+Note that Schwab's official docs are wrong, these are the correct fields: <br />
+0: "key"<br />
+1: "Sequence"<br />
+2: "Open Price"<br />
+3: "High Price"<br />
+4: "Low Price"<br />
+5: "Close Price"<br />
+6: "Volume"<br />
+7: "Chart Time"<br />
+8: "Chart Day"<br />
+
 </details>
+
 ---
 
 ### Chart futures
@@ -1465,7 +1532,8 @@ Key examples: `"/ESF24"`, `"/GCG24"`
 Month code is 1 character (same mapping as futures).
 Year code is 2 characters (i.e. 2024 → `24`).
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.chart_futures("/ES", "0,1,2,3,4,5,6"))
@@ -1491,17 +1559,23 @@ Year code is 2 characters (i.e. 2024 → `24`).
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "key"<br>
-1: "Chart Time"<br>
-2: "Open Price"<br>
-3: "High Price"<br>
-4: "Low Price"<br>
-5: "Close Price"<br>
-6: "Volume"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "key"<br />
+1: "Chart Time"<br />
+2: "Open Price"<br />
+3: "High Price"<br />
+4: "Low Price"<br />
+5: "Close Price"<br />
+6: "Volume"<br />
+
 </details>
+
 ---
 
 ### Screener equity
@@ -1521,7 +1595,8 @@ Key examples: `"$DJI_PERCENT_CHANGE_UP_60"`, `"NASDAQ_VOLUME_30"`
 **Frequency:**
 `0` (all day), `1`, `5`, `10`, `30`, `60`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.screener_equity("NASDAQ_VOLUME_30", "0,1,2,3,4"))
@@ -1655,15 +1730,21 @@ Key examples: `"$DJI_PERCENT_CHANGE_UP_60"`, `"NASDAQ_VOLUME_30"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "symbol"<br>
-1: "timestamp"<br>
-2: "sortField"<br>
-3: "frequency"<br>
-4: "Items"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "symbol"<br />
+1: "timestamp"<br />
+2: "sortField"<br />
+3: "frequency"<br />
+4: "Items"<br />
+
 </details>
+
 ---
 
 ### Screener options
@@ -1683,7 +1764,8 @@ Key examples: `"OPTION_PUT_PERCENT_CHANGE_UP_60"`, `"OPTION_CALL_TRADES_30"`
 **Frequency:**
 `0` (all day), `1`, `5`, `10`, `30`, `60`
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.screener_options("OPTION_CALL_TRADES_30", "0,1,2,3,4"))
@@ -1817,15 +1899,21 @@ Key examples: `"OPTION_PUT_PERCENT_CHANGE_UP_60"`, `"OPTION_CALL_TRADES_30"`
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-0: "symbol"<br>
-1: "timestamp"<br>
-2: "sortField"<br>
-3: "frequency"<br>
-4: "Items"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+0: "symbol"<br />
+1: "timestamp"<br />
+2: "sortField"<br />
+3: "frequency"<br />
+4: "Items"<br />
+
 </details>
+
 ---
 
 ### Account activity
@@ -1849,7 +1937,8 @@ When using the account activity stream, the response message types (displayed in
 * **OrderMonitorCompleted** – The monitoring process for the order has concluded.
 * **OrderMonitorUpdated** – The monitor tracking the order status is updated.
 
-<details><summary><u>Data Example</u></summary>
+<details>
+<summary><u>Data Example</u></summary>
 
 ```python
 > streamer.send(streamer.account_activity("Account Activity", "0,1,2,3")) #Then a limit order for 1x "AMD" was placed...
@@ -1989,12 +2078,17 @@ When using the account activity stream, the response message types (displayed in
   ]
 }
 ```
+
 </details>
-<details><summary><u>Key Translations</u></summary>
-Schwabdev has a translation map for fields, see above.<br>  
-"seq": "Sequence"<br>
-"key": "Key"<br>
-1: "Account"<br>
-2: "Message Type"<br> 
-3: "Message Data"<br>
+
+<details>
+<summary><u>Key Translations</u></summary>
+
+Schwabdev has a translation map for fields, see above.<br />  
+"seq": "Sequence"<br />
+"key": "Key"<br />
+1: "Account"<br />
+2: "Message Type"<br /> 
+3: "Message Data"<br />
+
 </details>

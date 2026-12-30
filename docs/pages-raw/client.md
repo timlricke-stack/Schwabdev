@@ -1,3 +1,7 @@
+---
+title: Using the Client
+---
+
 # Using the Client
 
 The client is the main class of Schwabdev and where you access all parts of the Schwab API. 
