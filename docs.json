@@ -4,11 +4,34 @@
   "colors": {
     "primary": "#16A34A"
   },
-  "navigation": ~\repos\Schwabdev{
+  "navigation": {
     "groups": [
       {
         "group": "Guide",
-        "pages": ["index"]
+        "pages": [
+          "docs/pages-raw/welcome",
+          "docs/pages-raw/setupguide",
+          "docs/pages-raw/examples",
+          "docs/pages-raw/troubleshooting",
+          "docs/pages-raw/changelog"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "docs/pages-raw/client",
+          "docs/pages-raw/api",
+          "docs/pages-raw/orders",
+          "docs/pages-raw/stream"
+        ]
+      },
+      {
+        "group": "Trader Context",
+        "pages": [
+          "docs/pages-raw/tc_details",
+          "docs/pages-raw/tc_examples",
+          "docs/pages-raw/tc_changelog"
+        ]
       }
     ]
   }
