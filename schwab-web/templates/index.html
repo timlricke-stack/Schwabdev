@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% macro money(value) %}{{ "${:,.2f}".format(value) if value is number else "–" }}{% endmacro %}
+{% block body %}
+<header><h1>Schwab dashboard</h1><span>{{ user.email }} · <a href="/logout">Log out</a></span></header>
+{% if status == "unconfigured" %}
+<p>Add <code>SCHWAB_APP_KEY</code> and <code>SCHWAB_APP_SECRET</code> to <code>.env</code>, then restart the app.</p>
+{% elif status == "disconnected" %}
+<p>Schwab is not connected. Schwab asks for a new sign-in every 7 days.</p>
+<p><a href="/schwab/connect">Connect Schwab</a></p>
+{% elif status == "error" %}
+<p>Schwab could not be reached. Reload to try again, or <a href="/schwab/connect">reconnect</a>.</p>
+{% elif not accounts %}
+<p>No linked accounts.</p>
+{% endif %}
+{% for account in accounts %}
+{% set balances = account.currentBalances or {} %}
+<h2>{{ account.type }} account ending {{ (account.accountNumber | string)[-4:] }}</h2>
+<p>Total value {{ money(balances.liquidationValue) }} · Cash {{ money(balances.cashBalance) }}</p>
+{% if account.positions %}
+<div class="scroll"><table>
+<tr><th>Symbol</th><th>Quantity</th><th>Average price</th><th>Market value</th></tr>
+{% for p in account.positions %}
+<tr><td>{{ p.instrument.symbol }}</td>
+<td>{{ "{:,g}".format((p.longQuantity or 0) - (p.shortQuantity or 0)) }}</td>
+<td>{{ money(p.averagePrice) }}</td><td>{{ money(p.marketValue) }}</td></tr>
+{% endfor %}
+</table></div>
+{% else %}<p>No positions.</p>{% endif %}
+{% endfor %}
+{% endblock %}
