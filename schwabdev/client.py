@@ -1,7 +1,7 @@
 """
 Schwabdev Client & ClientAsync Module.
 For connecting to the Schwab API.
-https://github.com/tylerebowers/Schwab-API-Python
+https://github.com/timlricke-stack/Schwabdev.git
 """
 import asyncio
 import datetime
